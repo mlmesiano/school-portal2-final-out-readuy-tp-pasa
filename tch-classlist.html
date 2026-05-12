@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher - Class List</title>
+
+<style>
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e8f5e9, #f0f0f0);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.header1 {
+    background: linear-gradient(135deg, rgb(2,96,34), rgb(0,150,80));
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#logo {
+    height: 55px;
+    width: 55px;
+    object-fit: contain;
+}
+
+.header1 h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.header-nav a {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    transition: 0.25s;
+    background: rgba(255,255,255,0.08);
+    white-space: nowrap;
+}
+
+.header-nav a:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.header-nav a.active {
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+}
+
+.header-nav .signout-btn {
+    background: rgba(255,50,50,0.15);
+    border-color: rgba(255,150,150,0.5);
+}
+
+.header-nav .signout-btn:hover {
+    background: rgba(255,50,50,0.3);
+    border-color: rgba(255,150,150,0.9);
+}
+
+/* ================= MAIN ================= */
+.main {
+    flex: 1;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.main h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: rgb(2,96,34);
+}
+
+/* ================= GRID ================= */
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    color: rgb(0,150,80);
+    border-left: 5px solid rgb(0,150,80);
+    padding-left: 10px;
+}
+
+/* ================= TABLE ================= */
+.section table {
+    width: 100%;
+    border-collapse: collapse;
+    cursor: pointer;
+}
+
+.section th {
+    background: rgb(0,150,80);
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+.section td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.section tr:nth-child(even) { background: #f9f9f9; }
+.section tr:hover { background: #e8f5e9; }
+
+/* ================= MODAL ================= */
+.modal {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #333;
+    width: 450px;
+    max-width: 95%;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    border-top: 4px solid rgb(0,150,80);
+    animation: pop 0.25s ease;
+    color: white;
+}
+
+@keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+    color: rgb(0,150,80);
+    text-align: center;
+}
+
+.modal-content p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.modal-content table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    color: white;
+}
+
+.modal-content th {
+    background: rgb(0,150,80);
+    padding: 10px;
+    text-align: left;
+}
+
+.modal-content td {
+    padding: 8px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 7px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #1e293b;
+    color: white;
+}
+
+.modal-content input:focus { border: 1px solid rgb(0,150,80); }
+
+.modal-content button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(90deg, rgb(2,96,34), rgb(0,150,80));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.modal-content button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(0,150,80,0.5);
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: 0.2s;
+}
+
+.close:hover { color: red; transform: scale(1.2); }
+
+/* ================= BACKGROUND ================= */
+.wave-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.top-light {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(180deg, rgba(0,255,120,0.12) 0%, transparent 100%);
+}
+
+.left-glow {
+    position: absolute;
+    left: -100px; top: 20%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,100,0.15), transparent 70%);
+}
+
+.right-glow {
+    position: absolute;
+    right: -100px; top: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,200,255,0.12), transparent 70%);
+}
+
+.side-svg {
+    position: absolute;
+    top: 0;
+    width: 220px;
+    height: 80%;
+    opacity: 0.6;
+}
+
+.left-svg  { left: 0; }
+.right-svg { right: 0; transform: scaleX(-1); }
+
+.wave-svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 12px;
+    color: #555;
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+header, footer { position: relative; z-index: 1; }
+
+@media (max-width: 500px) {
+    .main { padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="wave-bg">
+    <div class="top-light"></div>
+    <div class="left-glow"></div>
+    <div class="right-glow"></div>
+
+    <svg class="side-svg left-svg" viewBox="0 0 300 600">
+        <circle cx="80"  cy="120" r="60" fill="rgba(0,255,100,0.15)"/>
+        <circle cx="150" cy="260" r="35" fill="rgba(0,200,255,0.15)"/>
+        <rect x="40" y="340" width="120" height="120" rx="25" fill="rgba(0,255,120,0.12)"/>
+        <path d="M60 520 Q150 430 240 520" stroke="#00ff88" stroke-width="12" fill="none"/>
+    </svg>
+
+    <svg class="side-svg right-svg" viewBox="0 0 300 600">
+        <circle cx="220" cy="120" r="60" fill="rgba(0,255,100,0.15)"/>
+        <circle cx="150" cy="260" r="35" fill="rgba(0,200,255,0.15)"/>
+        <rect x="140" y="340" width="120" height="120" rx="25" fill="rgba(0,255,120,0.12)"/>
+        <path d="M60 520 Q150 430 240 520" stroke="#00ff88" stroke-width="12" fill="none"/>
+    </svg>
+
+    <svg class="wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#006400" d="M0,256L40,240C80,224,160,192,240,186.7C320,181,400,203,480,208C560,213,640,203,720,181.3C800,160,880,128,960,128C1040,128,1120,160,1200,170.7C1280,181,1360,171,1400,165.3L1440,160L1440,320L0,320Z"/>
+        <path fill="#00c853" d="M0,288L40,261.3C80,235,160,181,240,165.3C320,149,400,171,480,192C560,213,640,235,720,224C800,213,880,171,960,154.7C1040,139,1120,149,1200,160C1280,171,1360,181,1400,186.7L1440,192L1440,320L0,320Z"/>
+        <path fill="#b2ff59" d="M0,300L40,272C80,245,160,192,240,170.7C320,149,400,160,480,186.7C560,213,640,256,720,250.7C800,245,880,192,960,176C1040,160,1120,181,1200,202.7C1280,224,1360,245,1400,256L1440,267L1440,320L0,320Z"/>
+        <path fill="#ffffff" d="M0,310L40,290.7C80,272,160,235,240,224C320,213,400,224,480,240C560,256,640,278,720,272C800,267,880,235,960,218.7C1040,203,1120,203,1200,213.3C1280,224,1360,245,1400,256L1440,267L1440,320L0,320Z"/>
+    </svg>
+</div>
+
+<!-- HEADER (with nav links on the right) -->
+<header class="header1">
+    <div class="header-left">
+        <img src="logo.png" alt="logo" id="logo">
+        <h1>Teacher Portal</h1>
+    </div>
+    <nav class="header-nav">
+        <a href="tch-classlist.html" class="active">Classes</a>
+        <a href="tch-schedule.html">Schedule</a>
+        <a href="teacher-login.html" class="signout-btn" onclick="return confirmLogout()">Sign out</a>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+    <h1>Student List by Section</h1>
+
+    <div class="section-grid">
+
+        <!-- SECTION ALPHA -->
+        <div class="section">
+            <h2>Section Alpha</h2>
+            <table>
+                <tr><th>ID</th><th>Name</th></tr>
+                <tbody id="alpha-list"></tbody>
+            </table>
+        </div>
+
+        <!-- SECTION BRAVO -->
+        <div class="section">
+            <h2>Section Bravo</h2>
+            <table>
+                <tr><th>ID</th><th>Name</th></tr>
+                <tbody id="bravo-list"></tbody>
+            </table>
+        </div>
+
+        <!-- SECTION CHARLIE -->
+        <div class="section">
+            <h2>Section Charlie</h2>
+            <table>
+                <tr><th>ID</th><th>Name</th></tr>
+                <tbody id="charlie-list"></tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+<!-- STUDENT MODAL -->
+<div id="studentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <h2>Student Profile</h2>
+
+        <p><b>Name:</b> <span id="m-name"></span></p>
+        <p><b>ID:</b> <span id="m-id"></span></p>
+        <p><b>Course:</b> <span id="m-course"></span></p>
+        <p><b>Section:</b> <span id="m-section"></span></p>
+
+        <h3 style="margin-top:15px; color:#94a3b8;">Grades</h3>
+
+        <table>
+            <tr><th>Subject</th><th>Grade</th></tr>
+            <tr><td>Math</td>                    <td><input id="g-math"           oninput="limitGrade(this)"></td></tr>
+            <tr><td>Science</td>                 <td><input id="g-science"        oninput="limitGrade(this)"></td></tr>
+            <tr><td>OOP</td>                     <td><input id="g-oop"            oninput="limitGrade(this)"></td></tr>
+            <tr><td>English</td>                 <td><input id="g-english"        oninput="limitGrade(this)"></td></tr>
+            <tr><td>Popular Culture</td>         <td><input id="g-popular-culture" oninput="limitGrade(this)"></td></tr>
+            <tr><td>Event Driven Programming</td><td><input id="g-event-driven"   oninput="limitGrade(this)"></td></tr>
+            <tr><td>Rizal</td>                   <td><input id="g-rizal"          oninput="limitGrade(this)"></td></tr>
+        </table>
+
+        <button onclick="saveGrades()">Save Grades</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 My Website. All rights reserved.</p>
+</footer>
+
+<script>
+const users = [
+    { id: "1234", name: "maron",  section: "Alpha",   course: "BSIT" },
+    { id: "5678", name: "ronver", section: "Bravo",   course: "BSIT" },
+    { id: "1212", name: "jay",    section: "Charlie", course: "BSIT" }
+];
+
+const registeredUsers = JSON.parse(localStorage.getItem("registeredUsers")) || [];
+const allUsers = [...users, ...registeredUsers];
+
+allUsers.forEach(user => {
+    const row = `<tr onclick="openStudent('${user.id}')"><td>${user.id}</td><td>${user.name}</td></tr>`;
+    if      (user.section === "Alpha")   document.getElementById("alpha-list").innerHTML   += row;
+    else if (user.section === "Bravo")   document.getElementById("bravo-list").innerHTML   += row;
+    else if (user.section === "Charlie") document.getElementById("charlie-list").innerHTML += row;
+});
+
+let selectedUser = null;
+
+function openStudent(id) {
+    const registered = JSON.parse(localStorage.getItem("registeredUsers")) || [];
+    const all = [...users, ...registered];
+    selectedUser = all.find(u => u.id === id);
+
+    document.getElementById("m-name").innerText    = selectedUser.name;
+    document.getElementById("m-id").innerText      = selectedUser.id;
+    document.getElementById("m-course").innerText  = selectedUser.course || "-";
+    document.getElementById("m-section").innerText = selectedUser.section;
+
+    const grades = JSON.parse(localStorage.getItem("grades")) || {};
+    const g = grades[id] || {};
+
+    document.getElementById("g-math").value            = g.math           || "";
+    document.getElementById("g-science").value         = g.science        || "";
+    document.getElementById("g-oop").value             = g.oop            || "";
+    document.getElementById("g-english").value         = g.english        || "";
+    document.getElementById("g-popular-culture").value = g.popularCulture || "";
+    document.getElementById("g-event-driven").value    = g.eventDriven    || "";
+    document.getElementById("g-rizal").value           = g.rizal          || "";
+
+    document.getElementById("studentModal").style.display = "flex";
+}
+
+function limitGrade(input) {
+    const val = input.value.replace(/[^0-9]/g, '');
+    input.value = val;
+    if (val === "") { input.style.border = ""; input.title = ""; return; }
+    const num = parseInt(val);
+    if (num < 1 || num > 100) {
+        input.style.border = "2px solid red";
+        input.title = "Grade must be 1–100";
+    } else {
+        input.style.border = "2px solid rgb(0,150,80)";
+        input.title = "Valid grade";
+    }
+}
+
+function closeModal() {
+    document.getElementById("studentModal").style.display = "none";
+}
+
+function saveGrades() {
+    if (!selectedUser) return;
+    const grades = JSON.parse(localStorage.getItem("grades")) || {};
+    grades[selectedUser.id] = {
+        math:          document.getElementById("g-math").value,
+        science:       document.getElementById("g-science").value,
+        oop:           document.getElementById("g-oop").value,
+        english:       document.getElementById("g-english").value,
+        popularCulture:document.getElementById("g-popular-culture").value,
+        eventDriven:   document.getElementById("g-event-driven").value,
+        rizal:         document.getElementById("g-rizal").value
+    };
+    localStorage.setItem("grades", JSON.stringify(grades));
+    alert("Grades saved!");
+    closeModal();
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById("studentModal");
+    if (e.target === modal) modal.style.display = "none";
+};
+
+window.onload = function() {
+    document.getElementById("studentModal").style.display = "none";
+};
+
+function confirmLogout() {
+    return confirm("Are you sure you want to go to the homepage?");
+}
+</script>
+
+</body>
+</html>

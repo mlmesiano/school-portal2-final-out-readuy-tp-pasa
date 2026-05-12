@@ -1,0 +1,584 @@
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#e8f5e9,#f0f0f0);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ================= GLOBAL BACKGROUND ================= */
+
+.bg-design{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ================= BLOBS ================= */
+
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.40;
+    animation:floatBlob 10s infinite ease-in-out;
+}
+
+.blob1{
+    width:400px;
+    height:400px;
+    background:#00ff88;
+    top:-80px;
+    left:-80px;
+}
+
+.blob2{
+    width:500px;
+    height:500px;
+    background:#00cc66;
+    bottom:-120px;
+    right:-120px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:350px;
+    height:350px;
+    background:#66ff99;
+    top:40%;
+    left:50%;
+    animation-delay:4s;
+}
+
+.blob4{
+    width:250px;
+    height:250px;
+    background:#00ffaa;
+    top:20%;
+    right:15%;
+}
+
+.blob5{
+    width:300px;
+    height:300px;
+    background:#99ffcc;
+    bottom:15%;
+    left:20%;
+}
+
+/* ================= FLOATING ANIMATION ================= */
+
+@keyframes floatBlob{
+    0%,100%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+    50%{
+        transform:translateY(-40px) translateX(20px);
+    }
+}
+
+/* ================= EMOJIS ================= */
+
+/* ================= SVG FLOATING SHAPES ================= */
+
+.svg-shape{
+    position:absolute;
+    width:180px;
+    height:180px;
+    fill:none;
+    stroke:rgba(255,255,255,0.25);
+    stroke-width:4;
+    filter:drop-shadow(0 0 12px rgba(0,255,170,0.4));
+    animation:svgFloat 9s ease-in-out infinite;
+}
+
+/* LEFT */
+.s1{
+    left:-50px;
+    top:15%;
+}
+
+.s2{
+    left:-60px;
+    top:50%;
+    animation-delay:2s;
+}
+
+.s3{
+    left:-30px;
+    bottom:10%;
+    animation-delay:4s;
+}
+
+/* RIGHT */
+.s4{
+    right:-50px;
+    top:18%;
+}
+
+.s5{
+    right:-60px;
+    top:55%;
+    animation-delay:1s;
+}
+
+.s6{
+    right:-30px;
+    bottom:12%;
+    animation-delay:3s;
+}
+
+/* SVG ANIMATION */
+@keyframes svgFloat{
+    0%,100%{
+        transform:translateY(0px) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-25px) rotate(8deg);
+    }
+}
+
+/* POSITIONS */
+
+.e1{top:5%;left:8%;}
+.e2{top:15%;left:35%;}
+.e3{top:10%;right:10%;}
+.e4{top:40%;left:15%;}
+.e5{top:55%;left:40%;}
+.e6{top:65%;right:20%;}
+.e7{bottom:15%;left:10%;}
+.e8{bottom:20%;left:45%;}
+.e9{bottom:10%;right:12%;}
+.e10{top:75%;right:40%;}
+.e11{top:30%;right:30%;}
+.e12{top:50%;left:75%;}
+
+@keyframes floatEmoji{
+    0%,100%{
+        transform:translateY(0px) rotate(0deg);
+    }
+
+    50%{
+        transform:translateY(-35px) rotate(10deg);
+    }
+}
+
+/* ================= HEADER ================= */
+
+.header1{
+    background:linear-gradient(90deg,rgb(2,96,34),rgb(0,150,80));
+    color:white;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.3);
+    animation:slideDown 0.6s ease;
+
+    position:relative;
+    z-index:5;
+}
+
+/* ================= NAV + CONTENT ABOVE BG ================= */
+
+nav,
+main,
+footer,
+.container,
+.dashboard,
+.profile-container,
+.schedule-container,
+.main-card,
+.card{
+    position:relative;
+    z-index:2;
+}
+
+/* ================= HEADER ANIMATION ================= */
+
+@keyframes slideDown{
+    from{
+        transform:translateY(-50%);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* ================= LOGO ================= */
+
+#logo{
+    max-width:90px;
+}
+
+/* ================= RESPONSIVE HEADER ================= */
+
+@media (max-width:500px){
+
+    .header1{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    #logo{
+        max-width:70px;
+        margin-bottom:5px;
+    }
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:10px;
+    background:linear-gradient(90deg,rgb(2,96,34),rgb(0,150,80));
+    color:white;
+    margin-top:auto;
+}
+
+/* ================= SIDE SVG DESIGN ================= */
+
+.side-svg{
+    position:absolute;
+    width:220px;
+    height:100%;
+    top:0;
+    z-index:1;
+    opacity:0.9;
+    animation:sideFloat 6s ease-in-out infinite;
+}
+
+/* LEFT */
+.left-svg{
+    left:-40px;
+}
+
+/* RIGHT */
+.right-svg{
+    right:-40px;
+    animation-delay:2s;
+}
+
+/* ANIMATION */
+@keyframes sideFloat{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .side-svg{
+        width:140px;
+        opacity:0.4;
+    }
+}
+
+/* ================= SVG BACKGROUND ================= */
+
+.wave-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+/* TOP LIGHT */
+
+.top-light{
+    position:absolute;
+    top:-150px;
+    left:50%;
+    transform:translateX(-50%);
+    width:650px;
+    height:650px;
+    background:radial-gradient(circle,
+    rgba(0,255,120,0.16),
+    transparent 70%);
+    filter:blur(60px);
+}
+
+/* SIDE GLOWS */
+
+.left-glow,
+.right-glow{
+    position:absolute;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    background:rgba(0,255,120,0.08);
+    filter:blur(90px);
+}
+
+.left-glow{
+    left:-120px;
+    top:150px;
+}
+
+.right-glow{
+    right:-120px;
+    top:150px;
+}
+
+/* WAVES */
+
+.wave-svg{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:320px;
+}
+
+/* SIDE SVG */
+
+.side-svg{
+    position:absolute;
+    width:220px;
+    height:100%;
+    top:0;
+    opacity:0.85;
+    animation:floatSide 6s ease-in-out infinite;
+}
+
+/* LEFT */
+
+.left-svg{
+    left:-40px;
+}
+
+/* RIGHT */
+
+.right-svg{
+    right:-40px;
+    animation-delay:2s;
+}
+
+/* FLOAT */
+
+@keyframes floatSide{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+/* KEEP CONTENT ABOVE */
+
+header,
+nav,
+main,
+footer,
+.container{
+    position:relative;
+    z-index:2;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .side-svg{
+        width:120px;
+        opacity:0.4;
+    }
+
+    .wave-svg{
+        height:220px;
+    }
+}
+
+
+/* ================= FLOAT NAVBAR (NO BLACK BAR) ================= */
+
+.nav-float{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:10000;
+
+    display:flex;
+    gap:10px;
+}
+
+.nav-float a{
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:12px;
+
+    font-size:13px;
+    font-weight:bold;
+
+    color:#0b6b2a;
+    background:rgba(255,255,255,0.85);
+    border:1px solid rgba(0,200,83,0.3);
+
+    backdrop-filter:blur(10px);
+    transition:0.3s ease;
+}
+
+.nav-float a:hover{
+    background:#00c853;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* ================= FLOAT NAVBAR ================= */
+
+.nav-float{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:10000;
+
+    display:flex;
+    gap:10px;
+}
+
+.nav-float a{
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:12px;
+
+    font-size:13px;
+    font-weight:bold;
+
+    color:#0b6b2a;
+    background:rgba(255,255,255,0.85);
+    border:1px solid rgba(0,200,83,0.3);
+
+    backdrop-filter:blur(10px);
+    transition:0.3s ease;
+}
+
+.nav-float a:hover{
+    background:#00c853;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* ================= TOP NAVBAR ================= */
+
+.top-navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 25px;
+
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(10px);
+
+    z-index:10000;
+}
+
+/* LEFT LOGO TEXT */
+.nav-left{
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* RIGHT LINKS */
+.nav-right{
+    display:flex;
+    gap:12px;
+}
+
+.nav-right a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+
+    padding:8px 14px;
+    border-radius:10px;
+
+    background:rgba(255,255,255,0.1);
+    transition:0.3s ease;
+}
+
+.nav-right a:hover{
+    background:#00c853;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* PUSH CONTENT DOWN (IMPORTANT) */
+body{
+    padding-top:70px;
+}
+
+/* ================= TOP NAVBAR (HOME ONLY) ================= */
+
+.top-navbar{
+    position:fixed;
+    top:15px;
+    right:20px;
+    z-index:10000;
+}
+
+.nav-right a{
+    text-decoration:none;
+
+    padding:8px 16px;
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:bold;
+
+    color:#0b6b2a;
+    background:rgba(255,255,255,0.85);
+    border:1px solid rgba(0,200,83,0.3);
+
+    backdrop-filter:blur(10px);
+    transition:0.3s ease;
+}
+
+.nav-right a:hover{
+    background:#00c853;
+    color:white;
+    transform:translateY(-2px);
+}
+
+
+
+
+
+

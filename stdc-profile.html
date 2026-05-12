@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<style>
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to right, #eef7ee, #f5f5f5);
+    color: #1f2937;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ================= HEADER ================= */
+.header1 {
+    background: linear-gradient(135deg, rgb(2,96,34), rgb(0,150,80));
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#logo {
+    height: 55px;
+    width: 55px;
+    object-fit: contain;
+}
+
+.header1 h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* NAV LINKS IN HEADER */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.header-nav a {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    transition: 0.25s;
+    background: rgba(255,255,255,0.08);
+    white-space: nowrap;
+}
+
+.header-nav a:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.header-nav a.active {
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+}
+
+.header-nav .signout-btn {
+    background: rgba(255,50,50,0.15);
+    border-color: rgba(255,150,150,0.5);
+}
+
+.header-nav .signout-btn:hover {
+    background: rgba(255,50,50,0.3);
+    border-color: rgba(255,150,150,0.9);
+}
+
+/* ================= BACKGROUND ================= */
+.wave-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.top-light {
+    position: absolute;
+    top: -120px; right: -100px;
+    width: 700px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0));
+    opacity: 0.8;
+}
+
+.left-glow {
+    position: absolute;
+    top: 20%; left: -150px;
+    width: 350px; height: 350px;
+    background: #00ff88;
+    filter: blur(120px);
+    opacity: 0.18;
+    animation: floatGlow 7s ease-in-out infinite;
+}
+
+.right-glow {
+    position: absolute;
+    bottom: 0; right: -120px;
+    width: 450px; height: 450px;
+    background: #00ff99;
+    filter: blur(130px);
+    opacity: 0.18;
+    animation: floatGlow 9s ease-in-out infinite;
+}
+
+.wave-svg {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 320px;
+}
+
+.wave-svg path { animation: waveMove 8s ease-in-out infinite; }
+
+@keyframes waveMove {
+    0%,100% { transform: translateX(0); }
+    50%      { transform: translateX(-20px); }
+}
+
+@keyframes floatGlow {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-25px); }
+}
+
+.side-svg {
+    position: absolute;
+    top: 0;
+    width: 220px;
+    height: 80%;
+    opacity: 0.6;
+}
+
+.left-svg  { left: 0; }
+.right-svg { right: 0; transform: scaleX(-1); }
+
+/* ================= MAIN ================= */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= PROFILE CONTAINER ================= */
+.profile-container {
+    background: rgba(255,255,255,0.90);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 1100px;
+    padding: 35px;
+    animation: rgbGlow 6s linear infinite;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d1fae5;
+    padding-bottom: 20px;
+}
+
+.profile-header h2 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, #00ff99, #00cc66, #00ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-item {
+    background: rgba(255,255,255,0.88);
+    padding: 20px;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.info-item:hover { transform: translateY(-5px); }
+
+.info-item::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 5px; height: 100%;
+    background: linear-gradient(180deg, #00ff99, #00cc66, #00ccff);
+}
+
+.info-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-item span {
+    font-size: 18px;
+    color: #111827;
+    font-weight: bold;
+}
+
+@keyframes rgbGlow {
+    0%   { box-shadow: 0 0 15px #00ff99; }
+    50%  { box-shadow: 0 0 20px #00cc66; }
+    100% { box-shadow: 0 0 15px #00ccff; }
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 12px;
+    color: #555;
+    font-size: 13px;
+    position: relative;
+    z-index: 2;
+}
+
+header, footer { position: relative; z-index: 2; }
+
+@media (max-width: 768px) {
+    .profile-info { grid-template-columns: 1fr; }
+    .profile-container { padding: 25px; }
+    .wave-svg { height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="wave-bg">
+    <div class="top-light"></div>
+    <div class="left-glow"></div>
+    <div class="right-glow"></div>
+
+    <svg class="wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#006400" d="M0,256L40,240C80,224,160,192,240,186.7C320,181,400,203,480,208C560,213,640,203,720,181.3C800,160,880,128,960,128C1040,128,1120,160,1200,170.7C1280,181,1360,171,1400,165.3L1440,160L1440,320L0,320Z"/>
+        <path fill="#00c853" d="M0,288L40,261.3C80,235,160,181,240,165.3C320,149,400,171,480,192C560,213,640,235,720,224C800,213,880,171,960,154.7C1040,139,1120,149,1200,160C1280,171,1360,181,1400,186.7L1440,192L1440,320L0,320Z"/>
+        <path fill="#b2ff59" d="M0,300L40,272C80,245,160,192,240,170.7C320,149,400,160,480,186.7C560,213,640,256,720,250.7C800,245,880,192,960,176C1040,160,1120,181,1200,202.7C1280,224,1360,245,1400,256L1440,267L1440,320L0,320Z"/>
+        <path fill="#ffffff" fill-opacity="0.95" d="M0,310L40,290.7C80,272,160,235,240,224C320,213,400,224,480,240C560,256,640,278,720,272C800,267,880,235,960,218.7C1040,203,1120,203,1200,213.3C1280,224,1360,245,1400,256L1440,267L1440,320L0,320Z"/>
+    </svg>
+
+    <svg class="side-svg left-svg" viewBox="0 0 300 600">
+        <circle cx="80"  cy="120" r="60" fill="rgba(0,255,100,0.15)"/>
+        <circle cx="150" cy="260" r="35" fill="rgba(0,200,255,0.15)"/>
+        <rect x="40" y="340" width="120" height="120" rx="25" fill="rgba(0,255,120,0.12)"/>
+        <path d="M60 520 Q150 430 240 520" stroke="#00ff88" stroke-width="12" fill="none"/>
+    </svg>
+
+    <svg class="side-svg right-svg" viewBox="0 0 300 600">
+        <circle cx="220" cy="120" r="60" fill="rgba(0,255,100,0.15)"/>
+        <circle cx="150" cy="260" r="35" fill="rgba(0,200,255,0.15)"/>
+        <rect x="140" y="340" width="120" height="120" rx="25" fill="rgba(0,255,120,0.12)"/>
+        <path d="M60 520 Q150 430 240 520" stroke="#00ff88" stroke-width="12" fill="none"/>
+    </svg>
+</div>
+
+<!-- HEADER (with nav links on the right) -->
+<header class="header1">
+    <div class="header-left">
+        <img src="logo.png" alt="logo" id="logo">
+        <h1>Hi, Student</h1>
+    </div>
+    <nav class="header-nav">
+        <a href="stdc-profile.html" class="active">Profile</a>
+        <a href="stdc-schedule.html">Schedule</a>
+        <a href="stdc-grades.html">Grades</a>
+        <a href="student-login.html" class="signout-btn" onclick="return confirmLogout()">Sign out</a>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<main>
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Student Information</h2>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-item">
+                <label>Name</label>
+                <span id="name"></span>
+            </div>
+            <div class="info-item">
+                <label>Student ID</label>
+                <span id="std-id"></span>
+            </div>
+            <div class="info-item">
+                <label>Course</label>
+                <span id="course"></span>
+            </div>
+            <div class="info-item">
+                <label>Contact</label>
+                <span id="contact"></span>
+            </div>
+            <div class="info-item">
+                <label>Section</label>
+                <span id="section"></span>
+            </div>
+            <div class="info-item">
+                <label>Skills</label>
+                <span id="skills"></span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 My Website. All rights reserved.</p>
+</footer>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+document.getElementById("name").innerText    = user.name;
+document.getElementById("std-id").innerText  = user.id;
+document.getElementById("course").innerText  = user.course;
+document.getElementById("contact").innerText = user.contact;
+document.getElementById("section").innerText = user.section || "N/A";
+document.getElementById("skills").innerText  = user.skills  || "N/A";
+
+function confirmLogout() {
+    return confirm("Are you sure you want to go to the homepage?");
+}
+</script>
+
+</body>
+</html>
